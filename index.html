@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Moon of my Days</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0}
+body{
+  margin:0;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9acb,#b3002d);
+  color:white;
+}
+.page{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+.hidden{display:none}
+#box{
+  background:#b0002c;
+  padding:40px;
+  border-radius:20px;
+  font-size:35px;
+  margin-bottom:20px;
+  box-shadow:0 0 30px #ff5fa2;
+}
+input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  width:220px;
+  text-align:center;
+  font-size:18px;
+}
+button{
+  margin-top:15px;
+  padding:10px 30px;
+  border:none;
+  border-radius:20px;
+  background:#ff3f7f;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+.hearts,.roses,.sparks{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+.content{
+  max-height:70vh;
+  overflow:auto;
+  background:rgba(0,0,0,.25);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+  text-align:right;
+  line-height:1.6;
+  font-size:18px;
+}
+#finalText{
+  font-size:60px;
+  margin-top:30px;
+  letter-spacing:3px;
+  color:red;
+  text-shadow:0 0 20px red;
+}
+</style>
+</head>
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="page" id="p1">
+  <div id="box">Moon of my Days</div>
+  <input id="pass" placeholder="Enter Password">
+  <button onclick="check()">تأكيد</button>
+</div>
+
+<!-- صفحة كلام الحب -->
+<div class="page hidden" id="p2" style="background:linear-gradient(135deg,#8b0000,#ff4d6d);">
+  <h1>💗Moon of my Days💗</h1>
+  <div class="content">
+مروه
+عارفة؟ من يوم ما دخلتي حياتي وأنا بقيت إنسان تاني… بقيت أضحك من قلبي😂❤️، أفرح من غير سبب، وأحس بالأمان لمجرد إنك موجودة.
+إنتي مش بس حبيبتي… إنتي روحي، وقلبي، وأحلى صدفة قابلتني في عمري كله.
+إنتي الحاجة الوحيدة اللي لما أتعب أفكر فيها أرتاح، ولما أزعل صوتك يهدّي قلبي.
+بحب فيكي كل حاجة… ضحكتك اللي بتنور يومي، كلامك اللي يدخل قلبي من غير استئذان، نظرتك اللي تحسسني إني أهم إنسان في الدنيا.
+بحب تفاصيلك الصغيرة قبل الكبيرة، بحب طريقة كلامك، غيرتك، عصبيتك، حتى زعلك بحبه لأنه منك.
+
+أوعدك إني أكون جنبك دايمًا، في فرحك قبل حزنك، في قوتك قبل ضعفك، في نجاحك قبل تعبك.
+أوعدك إن حضني يبقى أمانك، وكلامي يبقى طبطبة لقلبك، ووجودي في حياتك يبقى حاجة تفرحك مش تتعبك.
+
+أنا بحبك حب مش بيتقاس بالكلام، حب أكبر من المسافات، وأقوى من أي مشاكل.
+بحبك حب يخلي اسمي يتنطق جنب اسمك🥹، وعمري كله يتربط بعمرك.
+
+لو الزمن خيرني ألف مرة، كل مرة هختارك إنتي.
+ولو رجع بيا الوقت، هقع في حبك من الأول تاني.
+
+إنتي حلم اتحقق، ودعوة طالعة من القلب، وأجمل حاجة حصلتلي.
+ربنا ما يحرمنيش منك.
+
+يا أجمل حاجة حصلتلي في الدنيا دي😘
+من أول يوم شوفتك فيه وأنا حبيتك❤️
+كل عيد حب واحنا دايمًا سوا.
+كل لحظة معاكي ذكرى في قلبي.
+
+كل سنة وكل رمضان واحنا مع بعضينا 😘
+
+وجودك في حياتي نعمة كبيرة.
+إنتي الهدوء اللي قلبي كان محتاجه.
+صوتك راحة، وابتسامتك حياة.
+
+بحبك حب هادي بس عميق.
+إنتي أول فكرة في يومي وآخر دعوة قبل النوم.
+إنتي اختيار قلبي وأجمل حكاية في عمري.
+
+ربنا يحفظك ليا دايمًا ❤️  
+بحبك.
+  </div>
+  <button onclick="next()">التالي</button>
+</div>
+
+<!-- الصفحة الأخيرة Marwa&Yaseen -->
+<div class="page hidden" id="p3" style="background:linear-gradient(135deg,#550000,#ff0033);">
+  <div id="finalText"></div>
+</div>
+
+<script>
+// إنشاء قلوب وورد وشرارات
+function spawn(type){
+  let e=document.createElement("div");
+  e.className=type;
+  e.innerHTML= type=="hearts"?"❤️": type=="roses"?"🌹":"✨";
+  e.style.left=Math.random()*100+"%";
+  e.style.animationDuration=3+Math.random()*4+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+}
+setInterval(()=>spawn("hearts"),300);
+setInterval(()=>spawn("roses"),700);
+setInterval(()=>spawn("sparks"),400);
+
+// التحقق من كلمة المرور
+function check(){
+  if(document.getElementById("pass").value==="marwa"){
+    document.getElementById("p1").classList.add("hidden");
+    document.getElementById("p2").classList.remove("hidden");
+  } else {
+    alert("كلمة المرور خطأ");
+  }
+}
+
+// الانتقال للصفحة الأخيرة
+function next(){
+  document.getElementById("p2").classList.add("hidden");
+  document.getElementById("p3").classList.remove("hidden");
+  typeText("Marwa&Yaseen");
+}
+
+// كتابة النص حرف حرف
+function typeText(t){
+  let i=0;
+  let inter=setInterval(()=>{
+    document.getElementById("finalText").innerHTML+=t[i];
+    i++;
+    if(i>=t.length) clearInterval(inter);
+  },250);
+}
+</script>
+
+</body>
+</html>
